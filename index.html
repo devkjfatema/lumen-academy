@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Academy — Exam Prep, Reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES (design tokens)
+    ============================================================ */
+    :root {
+      --background: hsl(38, 38%, 96%);
+      --foreground: hsl(25, 25%, 12%);
+      --card: hsl(38, 50%, 98%);
+      --card-foreground: hsl(25, 25%, 12%);
+      --primary: hsl(25, 30%, 14%);
+      --primary-foreground: hsl(38, 38%, 96%);
+      --secondary: hsl(35, 25%, 90%);
+      --secondary-foreground: hsl(25, 25%, 18%);
+      --muted: hsl(35, 22%, 92%);
+      --muted-foreground: hsl(25, 12%, 38%);
+      --accent: hsl(18, 55%, 48%);
+      --accent-foreground: hsl(38, 38%, 96%);
+      --gold: hsl(35, 65%, 52%);
+      --gold-foreground: hsl(25, 30%, 14%);
+      --border: hsl(30, 18%, 84%);
+      --radius: 0.25rem;
+      --gradient-ink: linear-gradient(135deg, hsl(25, 30%, 14%) 0%, hsl(18, 30%, 22%) 100%);
+      --shadow-lift: 0 2px 4px hsl(25 25% 12% / 0.06), 0 20px 40px -20px hsl(25 25% 12% / 0.18);
+      --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, h5 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+    ::selection { background: hsl(18 55% 48% / 0.25); color: var(--foreground); }
+
+    /* ============================================================
+       LAYOUT HELPERS
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .transition-smooth { transition: all 0.4s var(--transition-smooth); }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: all 0.3s var(--transition-smooth);
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-sm { height: 2.25rem; padding: 0 0.75rem; font-size: 0.8125rem; }
+    .btn-lg { height: 3rem; padding: 0 1.75rem; font-size: 0.875rem; }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-gold { background: var(--gold); color: var(--gold-foreground); }
+    .btn-gold:hover { background: var(--accent); color: var(--accent-foreground); }
+    .btn-ghost { background: transparent; color: var(--foreground); }
+    .btn-ghost:hover { background: var(--secondary); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid hsl(25 25% 12% / 0.3);
+      color: var(--foreground);
+    }
+    .btn-outline:hover { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: hsl(38 38% 96% / 0.8);
+      border-bottom: 1px solid hsl(30 18% 84% / 0.6);
+    }
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 5rem;
+    }
+    .site-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .site-logo-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+    }
+    .site-logo-sub {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted-foreground);
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .site-nav a {
+      font-size: 0.875rem;
+      color: hsl(25 25% 12% / 0.8);
+      transition: color 0.4s var(--transition-smooth);
+    }
+    .site-nav a:hover { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay-v {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, hsl(25 30% 14% / 0.85), hsl(25 30% 14% / 0.30), hsl(25 30% 14% / 0));
+    }
+    .hero-overlay-h {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, hsl(25 30% 14% / 0.55), hsl(25 30% 14% / 0.10), transparent);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 5rem 0 7rem;
+    }
+    .hero-inner { max-width: 70%; }
+    .hero-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .hero-label-line { height: 1px; width: 3rem; background: var(--gold); }
+    .hero-label-text {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.02;
+      color: var(--primary-foreground);
+      margin-bottom: 2rem;
+      text-wrap: balance;
+    }
+    .hero-title em { color: var(--gold); font-weight: 300; }
+    .hero-desc {
+      font-size: 1.125rem;
+      color: hsl(38 38% 96% / 0.8);
+      max-width: 38rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+    .hero-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 3rem;
+      padding: 0 1.25rem;
+      font-size: 0.875rem;
+      color: var(--primary-foreground);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color 0.3s;
+    }
+    .hero-ghost-btn:hover { color: var(--gold); }
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-stat-value {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.875rem;
+      color: var(--primary-foreground);
+    }
+    .hero-stat-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: hsl(38 38% 96% / 0.7);
+      margin-top: 0.25rem;
+    }
+    .hero-stat-divider {
+      width: 1px;
+      height: 2.5rem;
+      background: hsl(38 38% 96% / 0.25);
+    }
+
+    /* ============================================================
+       SECTION LABEL
+    ============================================================ */
+    .section-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-top: 1rem;
+      text-wrap: balance;
+    }
+
+    /* ============================================================
+       SUBJECTS
+    ============================================================ */
+    .subjects { padding: 6rem 0 8rem; border-top: 1px solid var(--border); }
+    .subjects-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .subjects-see-all {
+      font-size: 0.875rem;
+      color: hsl(25 25% 12% / 0.8);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.3s;
+    }
+    .subjects-see-all:hover { color: var(--accent); }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    .subject-card {
+      display: block;
+      padding: 2rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background: var(--card);
+      transition: background 0.4s var(--transition-smooth);
+      text-decoration: none;
+      color: inherit;
+    }
+    .subject-card:hover { background: var(--secondary); }
+    .subject-card:hover .subject-name { color: var(--accent); }
+    .subject-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .subject-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+    .subject-count {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted-foreground);
+    }
+    .subject-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      transition: color 0.4s;
+    }
+    .subject-desc { font-size: 0.875rem; color: var(--muted-foreground); line-height: 1.6; }
+
+    /* ============================================================
+       COURSE CATALOG
+    ============================================================ */
+    .catalog {
+      padding: 6rem 0 8rem;
+      background: hsl(35 25% 90% / 0.4);
+      border-top: 1px solid var(--border);
+    }
+    .catalog-header { max-width: 42rem; margin-bottom: 4rem; }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .course-card {
+      background: var(--card);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.4s var(--transition-smooth);
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .course-card:hover { background: var(--background); }
+    .course-card:hover .course-title { color: var(--accent); }
+    .course-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .course-tag {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      padding: 0.25rem 0.625rem;
+      border: 1px solid var(--border);
+      color: hsl(25 25% 12% / 0.7);
+    }
+    .course-accent {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .course-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      text-wrap: balance;
+      transition: color 0.4s;
+    }
+    .course-instructor {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .course-footer {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+    .course-meta-item { display: flex; align-items: center; gap: 0.375rem; }
+    .catalog-cta { margin-top: 4rem; display: flex; justify-content: center; }
+
+    /* ============================================================
+       VIDEO LECTURES
+    ============================================================ */
+    .video-section {
+      padding: 6rem 0 8rem;
+      background: var(--background);
+      border-top: 1px solid var(--border);
+    }
+    .video-header { max-width: 42rem; margin-bottom: 4rem; }
+    .video-desc { margin-top: 1.5rem; color: var(--muted-foreground); line-height: 1.7; }
+    .video-layout {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 3rem;
+    }
+    .video-player-wrap {
+      position: relative;
+      aspect-ratio: 16/9;
+      width: 100%;
+      overflow: hidden;
+      background: var(--primary);
+      box-shadow: var(--shadow-lift);
+    }
+    .video-player-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .video-info { margin-top: 1.5rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
+    .video-tag {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .video-title {
+      font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+      margin-top: 0.5rem;
+      text-wrap: balance;
+    }
+    .video-instructor { font-size: 0.875rem; color: var(--muted-foreground); font-style: italic; margin-top: 0.5rem; }
+    .video-open-link {
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      border-bottom: 1px solid hsl(25 25% 12% / 0.4);
+      padding-bottom: 0.25rem;
+      transition: all 0.3s;
+      color: var(--foreground);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .video-open-link:hover { border-color: var(--accent); color: var(--accent); }
+    .playlist-label {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted-foreground);
+      margin-bottom: 1.5rem;
+    }
+    .playlist { border-left: 1px solid var(--border); padding-left: 2rem; }
+    .playlist-list { list-style: none; border-top: 1px solid var(--border); }
+    .playlist-item { border-bottom: 1px solid var(--border); }
+    .playlist-btn {
+      width: 100%;
+      text-align: left;
+      padding: 1.25rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: opacity 0.3s;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .playlist-btn.inactive { opacity: 0.7; }
+    .playlist-btn.inactive:hover { opacity: 1; }
+    .playlist-icon {
+      margin-top: 0.25rem;
+      display: flex;
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid;
+    }
+    .playlist-icon.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-foreground);
+    }
+    .playlist-icon.inactive { border-color: hsl(25 25% 12% / 0.3); color: hsl(25 25% 12% / 0.7); }
+    .playlist-course-tag {
+      display: block;
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted-foreground);
+    }
+    .playlist-course-title {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.125rem;
+      line-height: 1.3;
+      margin-top: 0.25rem;
+      text-wrap: balance;
+      color: var(--foreground);
+    }
+    .playlist-course-meta { display: block; font-size: 0.75rem; color: var(--muted-foreground); margin-top: 0.375rem; }
+
+    /* ============================================================
+       INSTRUCTORS
+    ============================================================ */
+    .instructors { padding: 6rem 0 8rem; border-top: 1px solid var(--border); }
+    .instructors-layout { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem; align-items: start; }
+    .instructors-desc { color: var(--muted-foreground); line-height: 1.7; max-width: 28rem; margin-top: 1.5rem; }
+    .instructors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); }
+    .instructor-card {
+      background: var(--background);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+    }
+    .instructor-num { font-family: 'Fraunces', Georgia, serif; font-size: 0.75rem; color: var(--muted-foreground); }
+    .instructor-name { font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; line-height: 1.2; }
+    .instructor-role { font-size: 0.875rem; color: var(--accent); margin-top: 0.5rem; }
+    .instructor-creds { font-size: 0.75rem; color: var(--muted-foreground); font-style: italic; margin-top: 0.25rem; }
+
+    /* ============================================================
+       CALL TO ACTION
+    ============================================================ */
+    .cta-section {
+      padding: 6rem 0 8rem;
+      background: var(--gradient-ink);
+      color: var(--primary-foreground);
+      text-align: center;
+    }
+    .cta-inner { max-width: 48rem; margin: 0 auto; }
+    .cta-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .cta-title {
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+      text-wrap: balance;
+      color: var(--primary-foreground);
+    }
+    .cta-title em { font-weight: 300; color: var(--gold); }
+    .cta-desc {
+      color: hsl(38 38% 96% / 0.7);
+      font-size: 1.125rem;
+      margin-bottom: 2.5rem;
+      max-width: 32rem;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer { border-top: 1px solid var(--border); background: var(--background); }
+    .footer-main {
+      padding: 4rem 0;
+      display: grid;
+      grid-template-columns: 5fr 2fr 2fr 2fr;
+      gap: 2.5rem;
+    }
+    .footer-brand-name { font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; }
+    .footer-brand-sub { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted-foreground); margin-left: 0.5rem; }
+    .footer-brand-desc { margin-top: 1rem; font-size: 0.875rem; color: var(--muted-foreground); max-width: 22rem; line-height: 1.7; }
+    .footer-col-title {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--foreground);
+      margin-bottom: 1rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+    }
+    .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; }
+    .footer-col-links a {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+    .footer-col-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-copy { font-size: 0.75rem; color: var(--muted-foreground); }
+    .footer-motto { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 0.75rem; color: var(--muted-foreground); }
+
+    /* ============================================================
+       COURSE DETAIL PAGE
+    ============================================================ */
+    .course-detail-header {
+      border-bottom: 1px solid var(--border);
+      background: hsl(35 25% 90% / 0.3);
+    }
+    .course-detail-header .container { padding-top: 3rem; padding-bottom: 4rem; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted-foreground);
+      margin-bottom: 2rem;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--accent); }
+    .course-detail-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; align-items: end; }
+    .course-detail-tag {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .course-detail-title {
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
+      margin-top: 1rem;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .course-detail-desc { margin-top: 1.5rem; font-size: 1.125rem; color: var(--muted-foreground); line-height: 1.7; }
+    .course-detail-instructor { margin-top: 1.5rem; font-size: 0.875rem; }
+    .course-detail-instructor em { color: var(--muted-foreground); font-style: italic; }
+    .course-detail-instructor .iname { font-weight: 500; }
+    .course-detail-instructor .ititle { color: var(--muted-foreground); }
+    .course-detail-meta { display: flex; flex-direction: column; gap: 0.75rem; }
+    .course-detail-meta-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+    .course-player-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; padding: 4rem 0 5rem; }
+    .curriculum-sidebar { border-left: 1px solid var(--border); padding-left: 2rem; }
+    .curriculum-label {
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted-foreground);
+      margin-bottom: 1.5rem;
+    }
+    .curriculum-list { list-style: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .curriculum-item { border-bottom: 1px solid var(--border); }
+    .curriculum-item:last-child { border-bottom: none; }
+    .curriculum-btn {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.3s;
+    }
+    .curriculum-btn.inactive { opacity: 0.75; }
+    .curriculum-btn.inactive:hover { opacity: 1; }
+    .lesson-num {
+      display: flex;
+      width: 1.75rem;
+      height: 1.75rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid;
+      font-size: 0.6875rem;
+      margin-top: 0.125rem;
+    }
+    .lesson-num.active { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
+    .lesson-num.inactive { border-color: hsl(25 25% 12% / 0.3); color: hsl(25 25% 12% / 0.7); }
+    .lesson-title { font-family: 'Fraunces', Georgia, serif; font-size: 1rem; line-height: 1.35; text-wrap: balance; color: var(--foreground); }
+    .lesson-duration { font-size: 0.75rem; color: var(--muted-foreground); margin-top: 0.25rem; }
+    .resources-section { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+    .resources-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+    .resources-list { list-style: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .resource-item {
+      padding: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .resource-item:last-child { border-bottom: none; }
+    .resource-info { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+    .resource-icon {
+      display: flex;
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      background: var(--secondary);
+      color: hsl(25 25% 12% / 0.7);
+    }
+    .resource-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); }
+    .resource-meta { font-size: 0.75rem; color: var(--muted-foreground); margin-top: 0.125rem; }
+    .resource-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: hsl(25 25% 12% / 0.8);
+      transition: color 0.3s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .resource-download:hover { color: var(--accent); }
+
+    /* ============================================================
+       ICONS (inline SVG helpers)
+    ============================================================ */
+    .icon { display: inline-block; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ============================================================
+       PAGE VISIBILITY
+    ============================================================ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+      .courses-grid { grid-template-columns: repeat(2, 1fr); }
+      .video-layout { grid-template-columns: 1fr; }
+      .playlist { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 2rem; }
+      .instructors-layout { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .course-detail-layout { grid-template-columns: 1fr; }
+      .course-player-layout { grid-template-columns: 1fr; }
+      .curriculum-sidebar { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 2rem; }
+    }
+    @media (max-width: 768px) {
+      .site-nav { display: none; }
+      .site-logo-sub { display: none; }
+      .hero-inner { max-width: 100%; }
+      .hero-stat-divider { display: none; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .instructors-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+      .btn-ghost.hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     HOME PAGE
+================================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <a href="#" class="site-logo" onclick="showPage('home')">
+        <span class="site-logo-name">Lumen</span>
+        <span class="site-logo-sub">Academy</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#courses">Courses</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#instructors">Instructors</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-ghost hide-mobile">Sign in</button>
+        <button class="btn btn-sm btn-primary">Start learning</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img
+      class="hero-bg"
+      src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1920&q=80"
+      alt="A vintage study desk with handwritten notebook, classic books and brass lamp"
+    />
+    <div class="hero-overlay-v"></div>
+    <div class="hero-overlay-h"></div>
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-label">
+            <span class="hero-label-line"></span>
+            <span class="hero-label-text">Exam Prep, Reimagined</span>
+          </div>
+          <h1 class="hero-title">
+            Study with the<br />
+            <em>clarity</em> you deserve.
+          </h1>
+          <p class="hero-desc">
+            A quiet, considered space for serious learners. Curated curricula, distinguished
+            instructors, and lectures designed for deep focus — from SAT to MCAT and beyond.
+          </p>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-lg btn-gold">
+              Browse courses
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <button class="hero-ghost-btn">Watch a sample lecture</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value">48k</div>
+              <div class="hero-stat-label">Active students</div>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">120+</div>
+              <div class="hero-stat-label">Courses</div>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">4.9</div>
+              <div class="hero-stat-label">Average rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section id="subjects" class="subjects">
+    <div class="container">
+      <div class="subjects-header">
+        <div>
+          <div class="section-label">— The Curriculum</div>
+          <h2 class="section-title" style="max-width:30rem;">Six disciplines, taught with rigor.</h2>
+        </div>
+        <a href="#courses" class="subjects-see-all">See all courses →</a>
+      </div>
+      <div class="subjects-grid">
+        <a href="#courses" class="subject-card">
+          <div class="subject-meta">
+            <span class="subject-num">01</span>
+            <span class="subject-count">24 courses</span>
+          </div>
+          <h3 class="subject-name">Mathematics</h3>
+          <p class="subject-desc">Algebra through multivariable calculus</p>
+        </a>
+        <a href="#courses" class="subject-card">
+          <div class="subject-meta">
+            <span class="subject-num">02</span>
+            <span class="subject-count">31 courses</span>
+          </div>
+          <h3 class="subject-name">Sciences</h3>
+          <p class="subject-desc">Biology, chemistry, physics fundamentals</p>
+        </a>
+        <a href="#courses" class="subject-card">
+          <div class="subject-meta">
+            <span class="subject-num">03</span>
+            <span class="subject-count">18 courses</span>
+          </div>
+          <h3 class="subject-name">Humanities</h3>
+          <p class="subject-desc">Literature, history, philosophy</p>
+        </a>
+        <a href="#courses" class="subject-card">
+          <div class="subject-meta">
+            <span class="subject-num">04</span>
+            <span class="subject-count">12 courses</span>
+          </div>
+          <h3 class="subject-name">Languages</h3>
+          <p class="subject-desc">Latin, French, Spanish, Mandarin</p>
+        </a>
+        <a href="#courses" class="subject-card">
+          <div class="subject-meta">
+            <span class="subject-num">05</span>
+            <span class="subject-count">22 courses</span>
+          </div>
+          <h3 class="subject-name">Standardized Tests</h3>
+          <p class="subject-desc">SAT, ACT, MCAT, LSAT, GRE</p>
+        </a>
+        <a href="#courses" class="subject-card">
+          <div class="subject-meta">
+            <span class="subject-num">06</span>
+            <span class="subject-count">14 courses</span>
+          </div>
+          <h3 class="subject-name">Writing &amp; Rhetoric</h3>
+          <p class="subject-desc">Essay craft, research, argumentation</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE CATALOG -->
+  <section id="courses" class="catalog">
+    <div class="container">
+      <div class="catalog-header">
+        <div class="section-label">— Featured Courses</div>
+        <h2 class="section-title">Hand-picked programs for this season.</h2>
+      </div>
+      <div class="courses-grid">
+
+        <div class="course-card" onclick="showCourse('sat-math')">
+          <div class="course-card-top">
+            <span class="course-tag">SAT</span>
+            <span class="course-accent">Most enrolled</span>
+          </div>
+          <h3 class="course-title">The Complete SAT Mathematics Method</h3>
+          <p class="course-instructor">with Dr. Eleanor Vance</p>
+          <div class="course-footer">
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              42 lessons
+            </span>
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              18h
+            </span>
+            <span>Intermediate</span>
+          </div>
+        </div>
+
+        <div class="course-card" onclick="showCourse('ap-biology')">
+          <div class="course-card-top">
+            <span class="course-tag">AP Biology</span>
+            <span class="course-accent">New</span>
+          </div>
+          <h3 class="course-title">Cellular Foundations &amp; Molecular Genetics</h3>
+          <p class="course-instructor">with Prof. Samuel Okafor</p>
+          <div class="course-footer">
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              36 lessons
+            </span>
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              22h
+            </span>
+            <span>Advanced</span>
+          </div>
+        </div>
+
+        <div class="course-card" onclick="showCourse('mcat-cars')">
+          <div class="course-card-top">
+            <span class="course-tag">MCAT</span>
+            <span class="course-accent"></span>
+          </div>
+          <h3 class="course-title">Critical Analysis &amp; Reasoning Skills</h3>
+          <p class="course-instructor">with Dr. Priya Raman</p>
+          <div class="course-footer">
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              28 lessons
+            </span>
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              14h
+            </span>
+            <span>Advanced</span>
+          </div>
+        </div>
+
+        <div class="course-card" onclick="showCourse('ap-lit')">
+          <div class="course-card-top">
+            <span class="course-tag">AP Literature</span>
+            <span class="course-accent"></span>
+          </div>
+          <h3 class="course-title">Close Reading the Modernist Canon</h3>
+          <p class="course-instructor">with Prof. Marguerite Holt</p>
+          <div class="course-footer">
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              24 lessons
+            </span>
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              16h
+            </span>
+            <span>Intermediate</span>
+          </div>
+        </div>
+
+        <div class="course-card" onclick="showCourse('act-science')">
+          <div class="course-card-top">
+            <span class="course-tag">ACT</span>
+            <span class="course-accent"></span>
+          </div>
+          <h3 class="course-title">Science Reasoning, From First Principles</h3>
+          <p class="course-instructor">with Dr. James Whitfield</p>
+          <div class="course-footer">
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              30 lessons
+            </span>
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              12h
+            </span>
+            <span>All levels</span>
+          </div>
+        </div>
+
+        <div class="course-card" onclick="showCourse('lsat-lr')">
+          <div class="course-card-top">
+            <span class="course-tag">LSAT</span>
+            <span class="course-accent">Editor's pick</span>
+          </div>
+          <h3 class="course-title">Logical Reasoning: The Argument Architect</h3>
+          <p class="course-instructor">with Prof. Anya Delacroix</p>
+          <div class="course-footer">
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              38 lessons
+            </span>
+            <span class="course-meta-item">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              20h
+            </span>
+            <span>Advanced</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="catalog-cta">
+        <button class="btn btn-lg btn-outline">Explore the full catalog</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO LECTURES -->
+  <section id="lectures" class="video-section">
+    <div class="container">
+      <div class="video-header">
+        <div class="section-label">— Sample Lectures</div>
+        <h2 class="section-title">Watch a lesson before you enroll.</h2>
+        <p class="video-desc">
+          Every course opens with a free preview. Press play, judge the teaching,
+          then commit only if it earns your time.
+        </p>
+      </div>
+      <div class="video-layout">
+        <!-- Player -->
+        <div>
+          <div class="video-player-wrap">
+            <iframe id="video-iframe"
+              src="https://www.youtube.com/embed/NybHckSEQBI?rel=0&modestbranding=1"
+              title="SAT Mathematics"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-info">
+            <div>
+              <div class="video-tag" id="active-video-tag">SAT · Preview</div>
+              <h3 class="video-title" id="active-video-title">The Complete SAT Mathematics Method</h3>
+              <p class="video-instructor" id="active-video-instructor">with Dr. Eleanor Vance</p>
+            </div>
+            <a href="#" class="video-open-link" id="active-video-link" onclick="showCourse('sat-math'); return false;">Open course →</a>
+          </div>
+        </div>
+        <!-- Playlist -->
+        <div class="playlist">
+          <p class="playlist-label">Now playing — choose another</p>
+          <ul class="playlist-list" id="playlist-list">
+            <li class="playlist-item">
+              <button class="playlist-btn active" onclick="setVideo('NybHckSEQBI','SAT · Preview','The Complete SAT Mathematics Method','Dr. Eleanor Vance','18h','sat-math',this)">
+                <span class="playlist-icon active">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </span>
+                <span class="flex-1">
+                  <span class="playlist-course-tag">SAT</span>
+                  <span class="playlist-course-title">The Complete SAT Mathematics Method</span>
+                  <span class="playlist-course-meta">Dr. Eleanor Vance · 18h</span>
+                </span>
+              </button>
+            </li>
+            <li class="playlist-item">
+              <button class="playlist-btn inactive" onclick="setVideo('URUJD5NEXC8','AP Biology · Preview','Cellular Foundations &amp; Molecular Genetics','Prof. Samuel Okafor','22h','ap-biology',this)">
+                <span class="playlist-icon inactive">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </span>
+                <span class="flex-1">
+                  <span class="playlist-course-tag">AP Biology</span>
+                  <span class="playlist-course-title">Cellular Foundations &amp; Molecular Genetics</span>
+                  <span class="playlist-course-meta">Prof. Samuel Okafor · 22h</span>
+                </span>
+              </button>
+            </li>
+            <li class="playlist-item">
+              <button class="playlist-btn inactive" onclick="setVideo('UB1O30fR-EE','MCAT · Preview','Critical Analysis &amp; Reasoning Skills','Dr. Priya Raman','14h','mcat-cars',this)">
+                <span class="playlist-icon inactive">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </span>
+                <span class="flex-1">
+                  <span class="playlist-course-tag">MCAT</span>
+                  <span class="playlist-course-title">Critical Analysis &amp; Reasoning Skills</span>
+                  <span class="playlist-course-meta">Dr. Priya Raman · 14h</span>
+                </span>
+              </button>
+            </li>
+            <li class="playlist-item">
+              <button class="playlist-btn inactive" onclick="setVideo('rxJpQTWj9zw','AP Literature · Preview','Close Reading the Modernist Canon','Prof. Marguerite Holt','16h','ap-lit',this)">
+                <span class="playlist-icon inactive">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </span>
+                <span class="flex-1">
+                  <span class="playlist-course-tag">AP Literature</span>
+                  <span class="playlist-course-title">Close Reading the Modernist Canon</span>
+                  <span class="playlist-course-meta">Prof. Marguerite Holt · 16h</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section id="instructors" class="instructors">
+    <div class="container">
+      <div class="instructors-layout">
+        <div>
+          <div class="section-label">— The Faculty</div>
+          <h2 class="section-title">Taught by people who've sat where you sit.</h2>
+          <p class="instructors-desc">
+            Every Lumen instructor has scored in the top one percent of their field,
+            and spent years learning to teach it well. No talking heads — just patient,
+            precise mentorship.
+          </p>
+        </div>
+        <div class="instructors-grid">
+          <div class="instructor-card">
+            <span class="instructor-num">01 / Faculty</span>
+            <div>
+              <h3 class="instructor-name">Dr. Eleanor Vance</h3>
+              <p class="instructor-role">Mathematics</p>
+              <p class="instructor-creds">PhD, Princeton</p>
+            </div>
+          </div>
+          <div class="instructor-card">
+            <span class="instructor-num">02 / Faculty</span>
+            <div>
+              <h3 class="instructor-name">Prof. Samuel Okafor</h3>
+              <p class="instructor-role">Biological Sciences</p>
+              <p class="instructor-creds">MD, Johns Hopkins</p>
+            </div>
+          </div>
+          <div class="instructor-card">
+            <span class="instructor-num">03 / Faculty</span>
+            <div>
+              <h3 class="instructor-name">Dr. Priya Raman</h3>
+              <p class="instructor-role">Test Strategy</p>
+              <p class="instructor-creds">PhD, Stanford</p>
+            </div>
+          </div>
+          <div class="instructor-card">
+            <span class="instructor-num">04 / Faculty</span>
+            <div>
+              <h3 class="instructor-name">Prof. Marguerite Holt</h3>
+              <p class="instructor-role">English Literature</p>
+              <p class="instructor-creds">DPhil, Oxford</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-label">— Begin</div>
+        <h2 class="cta-title">
+          Your next exam season,<br />
+          <em>prepared</em> for.
+        </h2>
+        <p class="cta-desc">
+          Try the first lesson of any course, free. No credit card, no commitment —
+          just a quiet hour with a great teacher.
+        </p>
+        <button class="btn btn-lg btn-gold">Start a free lesson</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <div>
+            <span class="footer-brand-name">Lumen</span>
+            <span class="footer-brand-sub">Academy</span>
+          </div>
+          <p class="footer-brand-desc">
+            A quiet place on the internet to study seriously. Made with care for students
+            preparing for what comes next.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Learn</h4>
+          <ul class="footer-col-links">
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Subjects</a></li>
+            <li><a href="#">Instructors</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-col-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Journal</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-col-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Lumen Academy. All rights reserved.</span>
+        <span class="footer-motto">Per aspera ad astra.</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end #page-home -->
+
+
+<!-- ================================================================
+     COURSE DETAIL PAGE
+================================================================ -->
+<div id="page-detail" class="page">
+
+  <header class="site-header">
+    <div class="container">
+      <a href="#" class="site-logo" onclick="showPage('home')">
+        <span class="site-logo-name">Lumen</span>
+        <span class="site-logo-sub">Academy</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#" onclick="showPage('home')">Courses</a>
+        <a href="#" onclick="showPage('home')">Subjects</a>
+        <a href="#" onclick="showPage('home')">Instructors</a>
+        <a href="#" onclick="showPage('home')">Journal</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-ghost hide-mobile">Sign in</button>
+        <button class="btn btn-sm btn-primary">Start learning</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="detail-main"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <div>
+            <span class="footer-brand-name">Lumen</span>
+            <span class="footer-brand-sub">Academy</span>
+          </div>
+          <p class="footer-brand-desc">
+            A quiet place on the internet to study seriously. Made with care for students preparing for what comes next.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Learn</h4>
+          <ul class="footer-col-links">
+            <li><a href="#">Courses</a></li><li><a href="#">Subjects</a></li>
+            <li><a href="#">Instructors</a></li><li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-col-links">
+            <li><a href="#">About</a></li><li><a href="#">Journal</a></li>
+            <li><a href="#">Careers</a></li><li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Support</h4>
+          <ul class="footer-col-links">
+            <li><a href="#">Help Center</a></li><li><a href="#">Contact</a></li>
+            <li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Lumen Academy. All rights reserved.</span>
+        <span class="footer-motto">Per aspera ad astra.</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- end #page-detail -->
+
+
+<script>
+  /* ============================================================
+     COURSE DATA
+  ============================================================ */
+  const courses = {
+    'sat-math': {
+      id: 'sat-math', tag: 'SAT', level: 'Intermediate',
+      title: 'The Complete SAT Mathematics Method',
+      instructor: 'Dr. Eleanor Vance',
+      instructorTitle: 'Former MIT Lecturer · 15 yrs SAT prep',
+      description: 'A rigorous, end-to-end walkthrough of the SAT Math section — from algebraic foundations to advanced problem-solving heuristics used by 1500+ scorers.',
+      lessons: 42, hours: '18h',
+      trailerYoutubeId: 'NybHckSEQBI',
+      curriculum: [
+        { id: 'l1', title: 'Course Orientation & Diagnostic Strategy', duration: '12:04', youtubeId: 'NybHckSEQBI' },
+        { id: 'l2', title: 'Linear Equations: The Calculator-Free Toolkit', duration: '24:18', youtubeId: 'WUvTyaaNkzM' },
+        { id: 'l3', title: 'Systems of Equations & Inequalities', duration: '31:42', youtubeId: 'fNk_zzaMoSs' },
+        { id: 'l4', title: 'Quadratics — Factoring vs. Formula', duration: '28:55', youtubeId: 'kn-AJtvZbMo' },
+        { id: 'l5', title: 'Functions, Graphs & Transformations', duration: '35:11', youtubeId: 'MAS6mBRZZXA' },
+        { id: 'l6', title: 'Data Analysis & Statistical Reasoning', duration: '29:47', youtubeId: 'uhxtUt_-GyM' },
+      ],
+      resources: [
+        { name: 'SAT Math Formula Sheet', type: 'PDF', size: '1.2 MB' },
+        { name: 'Practice Problem Set Vol. 1', type: 'PDF', size: '3.8 MB' },
+        { name: 'Calculator Program Pack', type: 'ZIP', size: '642 KB' },
+      ]
+    },
+    'ap-biology': {
+      id: 'ap-biology', tag: 'AP Biology', level: 'Advanced',
+      title: 'Cellular Foundations & Molecular Genetics',
+      instructor: 'Prof. Samuel Okafor',
+      instructorTitle: 'PhD, Molecular Biology · Stanford',
+      description: 'Master the conceptual scaffolding of AP Biology — from membrane transport to gene regulation — with lab-driven examples and FRQ practice.',
+      lessons: 36, hours: '22h',
+      trailerYoutubeId: 'URUJD5NEXC8',
+      curriculum: [
+        { id: 'l1', title: 'The Chemistry of Life', duration: '22:30', youtubeId: 'URUJD5NEXC8' },
+        { id: 'l2', title: 'Cell Structure & Function', duration: '27:14', youtubeId: '8IlzKri08kk' },
+        { id: 'l3', title: 'Membranes & Transport', duration: '19:48', youtubeId: 'RnGcfcG_1n0' },
+        { id: 'l4', title: 'DNA Replication & Repair', duration: '33:02', youtubeId: 'TNKWgcFPHqw' },
+        { id: 'l5', title: 'Gene Expression & Regulation', duration: '29:21', youtubeId: 'J3HlyMVRwHQ' },
+      ],
+      resources: [
+        { name: 'Cell Biology Diagrams Pack', type: 'PDF', size: '5.4 MB' },
+        { name: 'FRQ Practice Bank', type: 'PDF', size: '2.1 MB' },
+      ]
+    },
+    'mcat-cars': {
+      id: 'mcat-cars', tag: 'MCAT', level: 'Advanced',
+      title: 'Critical Analysis & Reasoning Skills',
+      instructor: 'Dr. Priya Raman',
+      instructorTitle: 'Johns Hopkins · MCAT 525',
+      description: 'The CARS section, decoded. Argument mapping, passage triage, and answer-choice elimination drilled across 60+ live passages.',
+      lessons: 28, hours: '14h',
+      trailerYoutubeId: 'UB1O30fR-EE',
+      curriculum: [
+        { id: 'l1', title: 'Why CARS is Different', duration: '14:22', youtubeId: 'UB1O30fR-EE' },
+        { id: 'l2', title: 'Passage Triage in 90 Seconds', duration: '26:11', youtubeId: 'Ks-_Mh1QhMc' },
+        { id: 'l3', title: 'Mapping Author Tone & Intent', duration: '23:54', youtubeId: 'ASoz_NuIvP0' },
+        { id: 'l4', title: 'Eliminating Distractors', duration: '21:09', youtubeId: 'QH2-TGUlwu4' },
+      ],
+      resources: [
+        { name: 'CARS Passage Workbook', type: 'PDF', size: '4.6 MB' },
+        { name: 'Tone & Voice Glossary', type: 'PDF', size: '780 KB' },
+      ]
+    },
+    'ap-lit': {
+      id: 'ap-lit', tag: 'AP Literature', level: 'Intermediate',
+      title: 'Close Reading the Modernist Canon',
+      instructor: 'Prof. Marguerite Holt',
+      instructorTitle: 'Yale English Department',
+      description: 'Eliot, Woolf, Faulkner — read with the precision the AP Lit essay demands. Eight set texts, dozens of model paragraphs.',
+      lessons: 24, hours: '16h',
+      trailerYoutubeId: 'rxJpQTWj9zw',
+      curriculum: [
+        { id: 'l1', title: 'What Modernism Asks of a Reader', duration: '18:40', youtubeId: 'rxJpQTWj9zw' },
+        { id: 'l2', title: "Reading Eliot's 'Prufrock'", duration: '32:15', youtubeId: 'JQS9Y0L08e8' },
+        { id: 'l3', title: 'Woolf and the Stream of Consciousness', duration: '28:03', youtubeId: '8tDqAi9Jb-w' },
+      ],
+      resources: [
+        { name: 'Modernist Texts Reader', type: 'PDF', size: '6.2 MB' },
+        { name: 'Essay Frame Templates', type: 'DOC', size: '320 KB' },
+      ]
+    },
+    'act-science': {
+      id: 'act-science', tag: 'ACT', level: 'All levels',
+      title: 'Science Reasoning, From First Principles',
+      instructor: 'Dr. James Whitfield',
+      instructorTitle: 'Caltech · 12 yrs ACT coaching',
+      description: 'The ACT Science section is a reading test in disguise. Learn the chart-interpretation patterns that solve 90% of questions.',
+      lessons: 30, hours: '12h',
+      trailerYoutubeId: 'M0F2Lp-tqDg',
+      curriculum: [
+        { id: 'l1', title: 'The Three Passage Types', duration: '16:45', youtubeId: 'M0F2Lp-tqDg' },
+        { id: 'l2', title: 'Reading Charts at Speed', duration: '22:30', youtubeId: 'ipP1iYS9I3M' },
+        { id: 'l3', title: 'Conflicting Viewpoints Strategy', duration: '25:18', youtubeId: 'OXKvT4-FMX8' },
+      ],
+      resources: [
+        { name: 'Chart Pattern Cheat Sheet', type: 'PDF', size: '1.1 MB' },
+      ]
+    },
+    'lsat-lr': {
+      id: 'lsat-lr', tag: 'LSAT', level: 'Advanced',
+      title: 'Logical Reasoning: The Argument Architect',
+      instructor: 'Prof. Anya Delacroix',
+      instructorTitle: 'Columbia Law · LSAT 178',
+      description: 'Diagram, weaken, strengthen, assume — the full taxonomy of LR question types with worked solutions to every PrepTest pattern.',
+      lessons: 38, hours: '20h',
+      trailerYoutubeId: 'VMfwn7TRHv4',
+      curriculum: [
+        { id: 'l1', title: 'What is an Argument?', duration: '19:55', youtubeId: 'VMfwn7TRHv4' },
+        { id: 'l2', title: 'Assumption Family Questions', duration: '34:21', youtubeId: 'kHEtKi1y6dE' },
+        { id: 'l3', title: 'Flaw in the Reasoning', duration: '27:44', youtubeId: 'U7QjJ6dY9z4' },
+      ],
+      resources: [
+        { name: 'LR Question Type Map', type: 'PDF', size: '890 KB' },
+        { name: 'Diagramming Workbook', type: 'PDF', size: '3.2 MB' },
+      ]
+    },
+  };
+
+  /* ============================================================
+     PAGE ROUTING
+  ============================================================ */
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ============================================================
+     VIDEO PLAYLIST
+  ============================================================ */
+  function setVideo(ytId, tag, title, instructor, hours, courseId, btn) {
+    document.getElementById('video-iframe').src = 'https://www.youtube.com/embed/' + ytId + '?rel=0&modestbranding=1';
+    document.getElementById('active-video-tag').innerHTML = tag;
+    document.getElementById('active-video-title').innerHTML = title;
+    document.getElementById('active-video-instructor').textContent = 'with ' + instructor;
+    document.getElementById('active-video-link').onclick = function() { showCourse(courseId); return false; };
+    document.querySelectorAll('.playlist-btn').forEach(b => {
+      b.classList.remove('active');
+      b.classList.add('inactive');
+      b.querySelector('.playlist-icon').className = 'playlist-icon inactive';
+    });
+    btn.classList.add('active');
+    btn.classList.remove('inactive');
+    btn.querySelector('.playlist-icon').className = 'playlist-icon active';
+  }
+
+  /* ============================================================
+     COURSE DETAIL
+  ============================================================ */
+  let activeLessonId = null;
+
+  function showCourse(courseId) {
+    const c = courses[courseId];
+    if (!c) return;
+    activeLessonId = c.curriculum[0].id;
+    renderCourseDetail(c);
+    showPage('detail');
+  }
+
+  function renderCourseDetail(c) {
+    const main = document.getElementById('detail-main');
+
+    const curriculumHTML = c.curriculum.map((lesson, idx) => `
+      <li class="curriculum-item">
+        <button class="curriculum-btn ${lesson.id === activeLessonId ? '' : 'inactive'}"
+          onclick="setLesson('${c.id}', '${lesson.id}')">
+          <span class="lesson-num ${lesson.id === activeLessonId ? 'active' : 'inactive'}" id="lnum-${lesson.id}">
+            ${lesson.id === activeLessonId
+              ? '<svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
+              : idx + 1
+            }
+          </span>
+          <span class="flex-1">
+            <span class="lesson-title">${lesson.title}</span>
+            <span class="lesson-duration">${lesson.duration}</span>
+          </span>
+        </button>
+      </li>
+    `).join('');
+
+    const resourcesHTML = c.resources.map(r => `
+      <li class="resource-item">
+        <div class="resource-info">
+          <span class="resource-icon">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <div>
+            <p class="resource-name">${r.name}</p>
+            <p class="resource-meta">${r.type} · ${r.size}</p>
+          </div>
+        </div>
+        <a href="#" class="resource-download" download>
+          <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+      </li>
+    `).join('');
+
+    const firstLesson = c.curriculum[0];
+
+    main.innerHTML = `
+      <section class="course-detail-header">
+        <div class="container">
+          <a href="#" class="back-link" onclick="showPage('home'); return false;">
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back to catalog
+          </a>
+          <div class="course-detail-layout">
+            <div>
+              <span class="course-detail-tag">${c.tag} · ${c.level}</span>
+              <h1 class="course-detail-title">${c.title}</h1>
+              <p class="course-detail-desc">${c.description}</p>
+              <p class="course-detail-instructor">
+                <em>Taught by</em>
+                <span class="iname"> ${c.instructor}</span>
+                <span class="ititle"> — ${c.instructorTitle}</span>
+              </p>
+            </div>
+            <div class="course-detail-meta">
+              <div class="course-detail-meta-item">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                ${c.lessons} lessons
+              </div>
+              <div class="course-detail-meta-item">
+                <svg class="icon" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${c.hours} of video
+              </div>
+              <button class="btn btn-lg btn-primary" style="margin-top:1rem; width:fit-content;">Enroll for free</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="course-player-layout">
+          <div>
+            <div class="video-player-wrap">
+              <iframe id="detail-iframe"
+                src="https://www.youtube.com/embed/${firstLesson.youtubeId}?rel=0&modestbranding=1"
+                title="${firstLesson.title}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div style="margin-top:1.5rem;">
+              <span style="font-size:0.625rem;text-transform:uppercase;letter-spacing:0.25em;color:var(--muted-foreground);">Now playing</span>
+              <h2 class="video-title" id="detail-lesson-title" style="font-size:clamp(1.25rem,2.5vw,1.875rem);margin-top:0.5rem;">${firstLesson.title}</h2>
+              <p class="video-instructor">Lesson duration · <span id="detail-lesson-duration">${firstLesson.duration}</span></p>
+            </div>
+            <div class="resources-section">
+              <h3 class="resources-title">Course Resources</h3>
+              <ul class="resources-list">${resourcesHTML}</ul>
+            </div>
+          </div>
+
+          <aside class="curriculum-sidebar">
+            <p class="curriculum-label">Curriculum · ${c.curriculum.length} lessons</p>
+            <ol class="curriculum-list" id="curriculum-list-${c.id}">
+              ${curriculumHTML}
+            </ol>
+          </aside>
+        </div>
+      </section>
+    `;
+
+    // Store course id for lesson switching
+    main.dataset.courseId = c.id;
+  }
+
+  function setLesson(courseId, lessonId) {
+    const c = courses[courseId];
+    const lesson = c.curriculum.find(l => l.id === lessonId);
+    if (!lesson) return;
+    activeLessonId = lessonId;
+
+    document.getElementById('detail-iframe').src =
+      'https://www.youtube.com/embed/' + lesson.youtubeId + '?rel=0&modestbranding=1';
+    document.getElementById('detail-lesson-title').textContent = lesson.title;
+    document.getElementById('detail-lesson-duration').textContent = lesson.duration;
+
+    // Update curriculum buttons
+    document.querySelectorAll('[id^="curriculum-list-"] .curriculum-btn').forEach((btn, idx) => {
+      const lid = c.curriculum[idx]?.id;
+      const isActive = lid === lessonId;
+      btn.className = 'curriculum-btn ' + (isActive ? '' : 'inactive');
+      const numEl = btn.querySelector('.lesson-num');
+      numEl.className = 'lesson-num ' + (isActive ? 'active' : 'inactive');
+      numEl.innerHTML = isActive
+        ? '<svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
+        : (idx + 1);
+    });
+  }
+</script>
+
+</body>
+</html>
